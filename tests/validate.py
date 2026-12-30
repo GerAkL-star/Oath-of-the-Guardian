@@ -151,6 +151,34 @@ if battle_m:
     for beat in ("клещи", "зубами", "Третий камень"):
         check(beat in battle_plain, f"final battle missing beat: {beat}")
 
+# --- Ayame one-hand choreography + canonical name spellings ----------------
+# Ayame has only one functional hand by the finale (right hand severed,
+# left regrowing): she must release Akoy's knife handle before catching
+# Toya, and withdraw her thumb from Akoy's shoulder before that same left
+# hand tears at the needle. See docs/consistency-audit.md.
+story_plain = plain(story)
+check("нож сам провернулся в боку" in story_plain,
+      "p792: knife must turn from Akoy's struggle, not Ayame's second action")
+check("Левая рука, стиснутая им, стала как железная" in story_plain,
+      "p792: stone-strengthened hand must be Ayame's left hand gripped by Akoy")
+release_idx = next((i for i, t in enumerate(paras_plain)
+                    if "отпустила рукоять ножа" in t), None)
+thumb_para_idx = next((i for i, t in enumerate(paras_plain)
+                       if "большой палец левой руки" in t), None)
+check(release_idx is not None and thumb_para_idx is not None
+      and release_idx < thumb_para_idx,
+      "Ayame must release the knife handle before thumbing Akoy's shoulder")
+if thumb_para_idx is not None:
+    battle_para = paras_plain[thumb_para_idx]
+    thumb_at = battle_para.find("большой палец левой руки")
+    withdraw_at = battle_para.find("Выдернув палец")
+    needle_at = battle_para.find("рванула иглу левой рукой")
+    check(0 <= thumb_at < withdraw_at < needle_at,
+          "p801: Ayame must withdraw her thumb before the same left hand grabs the needle")
+for variant in ("Аяме", "Аомэ", "Ренсай", "Сейдзи"):
+    check(variant not in story_plain,
+          f"non-canonical name spelling still present: {variant}")
+
 # --- story-fx hooks must still match the text ------------------------------
 for phrase in ("ударил колокол", "Свеча дрогнула", "КЛЯНУСЬ", "Рычаг опустился",
                "надрезал палец", "меня видишь"):
