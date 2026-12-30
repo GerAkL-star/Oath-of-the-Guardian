@@ -1,0 +1,12 @@
+{
+  "name": "oath-of-the-guardian",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Статическая читалка рассказа «Клятва хранителя» (один index.html, без сборки)",
+  "scripts": {
+    "test": "python3 tests/validate.py && python3 tests/check_js.py && node tests/smoke.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0"
+  }
+}
