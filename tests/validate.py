@@ -172,12 +172,14 @@ if thumb_para_idx is not None:
     battle_para = paras_plain[thumb_para_idx]
     thumb_at = battle_para.find("большой палец левой руки")
     withdraw_at = battle_para.find("Выдернув палец")
-    needle_at = battle_para.find("рванула иглу левой рукой")
+    needle_at = battle_para.find("дёрнула иглу левой рукой")
     check(0 <= thumb_at < withdraw_at < needle_at,
           "p801: Ayame must withdraw her thumb before the same left hand grabs the needle")
 for variant in ("Аяме", "Аомэ", "Ренсай", "Сейдзи"):
     check(variant not in story_plain,
           f"non-canonical name spelling still present: {variant}")
+check(re.search(r"\bрванула\b", story_plain, re.I) is None,
+      "author style rule violated: the word «рванула» must not appear in the story")
 
 # --- story-fx hooks must still match the text ------------------------------
 for phrase in ("ударил колокол", "Свеча дрогнула", "КЛЯНУСЬ", "Рычаг опустился",
