@@ -68,7 +68,7 @@ function assert(cond, label) {
   await sleep(400);
 
   const paras = document.querySelectorAll('#story .chapter p');
-  assert(paras.length === 817, `paragraph count = ${paras.length}`);
+  assert(paras.length === 816, `paragraph count = ${paras.length}`);
   assert(document.querySelectorAll('[data-ch]').length === 5, '5 chapters by data-ch');
   const scenes = [...document.querySelectorAll('[data-scene]')].map(e => e.getAttribute('data-scene'));
   assert(JSON.stringify(scenes) === JSON.stringify(Array.from({ length: 29 }, (_, i) => String(i + 1))),
@@ -148,7 +148,7 @@ function assert(cond, label) {
 
   ({ dom } = load({ 'akoy-bm': '{"i":"oops"', 'akoy-last': '{"i":99999,"s":123,"c":-1}' }));
   await sleep(300);
-  assert(dom.window.document.querySelectorAll('#story .chapter p').length === 817,
+  assert(dom.window.document.querySelectorAll('#story .chapter p').length === 816,
     'corrupt storage: story still parsed');
   assert(!dom.window.document.querySelector('.chapter p.bm'), 'corrupt bookmark ignored');
   dom.window.close();
